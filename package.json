@@ -1,0 +1,39 @@
+{
+  "name": "openchamber-global-notes",
+  "version": "1.3.3",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "全局笔记：只给自己看的面板笔记，存扩展自身存储，所有会话/项目共用同一份，AI 默认无工具读取。",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.7.2"
+    },
+    "contributes": {
+      "panel": {
+        "id": "global-notes",
+        "name": "全局笔记",
+        "icon": "notebook",
+        "entry": "panel/index.html"
+      },
+      "actions": [
+        {
+          "id": "add-global-note",
+          "label": "加入到笔记(全局)",
+          "where": "selection",
+          "display": "label"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@openchamber/sdk": "2.7.2",
+    "@types/bun": "latest",
+    "typescript": "^5.9.2"
+  }
+}
